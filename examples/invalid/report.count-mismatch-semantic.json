@@ -1,0 +1,44 @@
+{
+  "schema_version": "btv.redact.report.v1",
+  "policy_id": "strict.v1",
+  "policy_hash": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+  "checked_at": "2026-12-24T19:00:00Z",
+  "modified": true,
+  "findings_count": 3,
+  "counts_by_type": {
+    "br_cpf": 1,
+    "url_userinfo": 1
+  },
+  "limits_exceeded": false,
+  "findings": [
+    {
+      "finding_type": "br_cpf",
+      "action_applied": "redact",
+      "location_kind": "string_span",
+      "start": 10,
+      "end": 24,
+      "match_length": 14,
+      "replacement_token": "[REDACTED:BR_CPF]"
+    },
+    {
+      "finding_type": "url_userinfo",
+      "action_applied": "strip_url_creds",
+      "location_kind": "string_span",
+      "start": 40,
+      "end": 52,
+      "match_length": 12,
+      "replacement_token": "[REDACTED:URL_USERINFO]"
+    }
+  ],
+  "ledger_target": {
+    "source_pillar": "host",
+    "actor_kind": "system",
+    "subsystem": "btv-redact"
+  },
+  "metadata": {
+    "source": "gateway",
+    "batch_size": 3,
+    "dry_run": false,
+    "note": null
+  }
+}

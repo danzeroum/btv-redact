@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:btv:schema:redact:policy:v1",
+  "title": "BTV Redact Policy v1",
+  "description": "Closed redaction policy of BTV-REDACT-STD-001 (rules X1, X2, X4). Integers only; floats are rejected by the loader.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "policy_id",
+    "default_action",
+    "rules",
+    "sensitive_url_params",
+    "max_input_chars",
+    "max_depth",
+    "on_limit_exceeded",
+    "normalize_nfc",
+    "emit_value_hmac"
+  ],
+  "properties": {
+    "schema_version": { "const": "btv.redact.policy.v1" },
+    "policy_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$" },
+    "default_action": { "enum": ["redact", "detect_only"] },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "br_cpf": { "$ref": "#/$defs/action_plain" },
+        "br_cnpj": { "$ref": "#/$defs/action_plain" },
+        "br_phone": { "$ref": "#/$defs/action_plain" },
+        "email": { "$ref": "#/$defs/action_plain" },
+        "credit_card": { "$ref": "#/$defs/action_plain" },
+        "ipv4_address": { "$ref": "#/$defs/action_plain" },
+        "br_pix_evp": { "$ref": "#/$defs/action_plain" },
+        "jwt_token": { "$ref": "#/$defs/action_secret" },
+        "bearer_token": { "$ref": "#/$defs/action_secret" },
+        "api_key_generic": { "$ref": "#/$defs/action_secret" },
+        "private_key_block": { "$ref": "#/$defs/action_secret" },
+        "url_userinfo": { "$ref": "#/$defs/action_url" },
+        "url_sensitive_query": { "$ref": "#/$defs/action_url" }
+      }
+    },
+    "sensitive_url_params": {
+      "type": "array",
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9_.-]{1,64}$" }
+    },
+    "max_input_chars": { "type": "integer", "minimum": 1, "maximum": 10000000 },
+    "max_depth": { "type": "integer", "minimum": 1, "maximum": 1000 },
+    "on_limit_exceeded": { "enum": ["fail_closed", "truncate_and_flag"] },
+    "normalize_nfc": { "type": "boolean" },
+    "emit_value_hmac": { "type": "boolean" }
+  },
+  "$defs": {
+    "action_plain": { "enum": ["redact", "mask", "pseudonymize", "detect_only"] },
+    "action_secret": { "enum": ["redact", "pseudonymize", "detect_only"] },
+    "action_url": { "enum": ["redact", "pseudonymize", "strip_url_creds", "detect_only"] }
+  }
+}

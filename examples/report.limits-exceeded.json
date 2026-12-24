@@ -1,0 +1,28 @@
+{
+  "schema_version": "btv.redact.report.v1",
+  "policy_id": "log.v1",
+  "policy_hash": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+  "checked_at": "2026-12-24T19:00:00Z",
+  "modified": false,
+  "findings_count": 1,
+  "counts_by_type": {
+    "ipv4_address": 1
+  },
+  "limits_exceeded": true,
+  "findings": [
+    {
+      "finding_type": "ipv4_address",
+      "action_applied": "detect_only",
+      "location_kind": "string_span",
+      "start": 5,
+      "end": 16,
+      "match_length": 11,
+      "replacement_token": "none"
+    }
+  ],
+  "ledger_target": {
+    "source_pillar": "host",
+    "actor_kind": "system",
+    "subsystem": "btv-redact"
+  }
+}

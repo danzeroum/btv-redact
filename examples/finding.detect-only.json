@@ -1,0 +1,9 @@
+{
+  "finding_type": "ipv4_address",
+  "action_applied": "detect_only",
+  "location_kind": "string_span",
+  "start": 5,
+  "end": 16,
+  "match_length": 11,
+  "replacement_token": "none"
+}

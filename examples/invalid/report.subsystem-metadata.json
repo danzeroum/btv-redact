@@ -1,0 +1,19 @@
+{
+  "schema_version": "btv.redact.report.v1",
+  "policy_id": "strict.v1",
+  "policy_hash": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+  "checked_at": "2026-12-24T19:00:00Z",
+  "modified": false,
+  "findings_count": 0,
+  "counts_by_type": {},
+  "limits_exceeded": false,
+  "findings": [],
+  "ledger_target": {
+    "source_pillar": "host",
+    "actor_kind": "system",
+    "subsystem": "btv-redact"
+  },
+  "metadata": {
+    "subsystem": "other"
+  }
+}

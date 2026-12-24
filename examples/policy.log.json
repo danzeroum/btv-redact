@@ -1,0 +1,28 @@
+{
+  "schema_version": "btv.redact.policy.v1",
+  "policy_id": "log.v1",
+  "default_action": "redact",
+  "rules": {
+    "br_cpf": "mask",
+    "br_phone": "mask",
+    "email": "mask",
+    "ipv4_address": "mask",
+    "credit_card": "mask"
+  },
+  "sensitive_url_params": [
+    "access_token",
+    "api_key",
+    "apikey",
+    "auth",
+    "key",
+    "password",
+    "secret",
+    "signature",
+    "token"
+  ],
+  "max_input_chars": 20000,
+  "max_depth": 16,
+  "on_limit_exceeded": "truncate_and_flag",
+  "normalize_nfc": true,
+  "emit_value_hmac": false
+}
