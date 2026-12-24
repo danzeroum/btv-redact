@@ -3,7 +3,7 @@
   "policy_id": "log.v1",
   "policy_hash": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
   "checked_at": "2026-12-24T19:00:00Z",
-  "modified": false,
+  "modified": true,
   "findings_count": 1,
   "counts_by_type": {
     "ipv4_address": 1

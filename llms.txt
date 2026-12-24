@@ -11,7 +11,7 @@
 - schemas/: btv.redact.policy.v1, finding.v1, report.v1 (stage 2)
 - examples/ and examples/invalid/: synthetic documents that must pass or fail (stage 2)
 - docs/PROVENANCE_AND_DECISIONS.md: closed and open decisions (stage 2)
-- docs/agent-integration-playbook.md: host wiring (stage 3)
+- docs/integration-playbook.md: host wiring (stage 3)
 - reference/python/: package btv_redact and the btv-redact CLI (only runtime dependency: pydantic) (stage 3)
 
 ## Key facts

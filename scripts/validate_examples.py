@@ -62,7 +62,7 @@ def semantic(kind: str, doc) -> list[str]:
             errors.append("sum(counts_by_type) differs from findings_count")
         if dict(collections.Counter(f["finding_type"] for f in findings)) != counts:
             errors.append("counts_by_type differs from findings")
-        changed = any(f["action_applied"] != "detect_only" for f in findings)
+        changed = any(f["action_applied"] != "detect_only" for f in findings) or doc["limits_exceeded"]
         if doc["modified"] != changed:
             errors.append("modified differs from findings")
         for finding in findings:

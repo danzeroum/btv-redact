@@ -34,7 +34,7 @@
       "pattern": "^\\$(\\.[a-z_][a-z0-9_]{0,63}|\\[[0-9]+\\]|\\[\"\\?\"\\])*$"
     },
     "match_length": { "type": "integer", "minimum": 1 },
-    "replacement_token": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[^\\r\\n]+$" },
+    "replacement_token": { "type": "string", "minLength": 1, "maxLength": 512, "pattern": "^[^\\r\\n]+$" },
     "value_hmac": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
   },
   "allOf": [
@@ -49,6 +49,16 @@
     {
       "if": { "properties": { "action_applied": { "const": "detect_only" } }, "required": ["action_applied"] },
       "then": { "properties": { "replacement_token": { "const": "none" } } }
+    },
+    {
+      "if": {
+        "properties": {
+          "finding_type": { "const": "url_userinfo" },
+          "action_applied": { "const": "strip_url_creds" }
+        },
+        "required": ["finding_type", "action_applied"]
+      },
+      "then": { "properties": { "replacement_token": { "const": "removed" } } }
     }
   ]
 }

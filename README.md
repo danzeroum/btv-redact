@@ -56,7 +56,7 @@ btv-redact/
     validate_examples.py
   docs/
     PROVENANCE_AND_DECISIONS.md
-    agent-integration-playbook.md
+    integration-playbook.md
   reference/python/
     pyproject.toml
     src/btv_redact/
