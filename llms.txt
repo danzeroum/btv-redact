@@ -1,0 +1,29 @@
+# btv-redact
+
+> Documentation, contracts and reference for a Build to Value pillar: deterministic, stateless detection and redaction of personal data, secrets and URL credentials, with closed policy contracts and Zero-PII reports. Draft standard BTV-REDACT-STD-001, version 0.1.0.
+
+## Read first
+
+- README.md: purpose, what it is not, target layout
+- AGENTS.md: MUST / MUST NOT
+- spec/BTV-REDACT-STD-001.md: rules X1-X6
+- spec/HOST-OPERATIONS-CHECKLIST.md: host operations
+- schemas/: btv.redact.policy.v1, finding.v1, report.v1 (stage 2)
+- examples/ and examples/invalid/: synthetic documents that must pass or fail (stage 2)
+- docs/PROVENANCE_AND_DECISIONS.md: closed and open decisions (stage 2)
+- docs/agent-integration-playbook.md: host wiring (stage 3)
+- reference/python/: package btv_redact and the btv-redact CLI (only runtime dependency: pydantic) (stage 3)
+
+## Key facts
+
+- 13 finding types: br_cpf, br_cnpj, br_phone, email, credit_card, jwt_token, bearer_token, api_key_generic, private_key_block, url_userinfo, url_sensitive_query, ipv4_address, br_pix_evp.
+- 5 actions: redact, mask, pseudonymize, strip_url_creds, detect_only.
+- CPF and CNPJ need valid check digits, payment cards need a valid Luhn sum, URLs are parsed with urllib.parse.
+- Reports never contain the matched value: only type, action, location, length and an optional keyed digest.
+- mask is forbidden for secrets, tokens and URL credentials.
+- pseudonymize needs an external HMAC key, supplied by environment variable, never by argument.
+- Limits on string size and nesting depth apply first and fail closed by default.
+- Known detection gaps are part of the standard (rule X5).
+- Every command line parser disables option abbreviations.
+- Interop with other BTV pillars is by JSON contract only.
+- Technical redaction behavior only: no legal, LGPD or ISO claim.
