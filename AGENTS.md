@@ -5,7 +5,7 @@ Rules for agents working in this repository. The normative source is `spec/BTV-R
 ## MUST
 
 - Use `pydantic>=2,<3` as the only runtime dependency. `pytest`, `ruff` and `jsonschema` live only in the `dev` extra.
-- Keep the engine pure, deterministic and stateless: no network, no files, no clock, no randomness, no global mutable state.
+- Keep the engine pure, deterministic and stateless: no network, no files, no randomness, no global mutable state. The only clock read is the report timestamp `checked_at`, which a host can inject.
 - Never echo a raw matched value in a `RedactionReport`, a `RedactionFinding`, an exception message, a log line or a test failure message. Record only type, action, location, length and the optional keyed digest.
 - Validate CPF and CNPJ check digits, reject repeated-digit sequences, and validate payment card numbers with the Luhn algorithm before reporting them.
 - Parse URLs with `urllib.parse`. Keep non-sensitive query parameters, scheme, host and path readable.

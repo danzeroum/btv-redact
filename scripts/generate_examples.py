@@ -98,7 +98,7 @@ F_URL = {
     "start": 40,
     "end": 52,
     "match_length": 12,
-    "replacement_token": "[REDACTED:URL_USERINFO]",
+    "replacement_token": "removed",
 }
 F_DETECT = {
     "finding_type": "ipv4_address",
@@ -133,7 +133,7 @@ REP_FIND.update(
 REP_LIMIT = copy.deepcopy(REP_CLEAN)
 REP_LIMIT.update(
     policy_id="log.v1",
-    modified=False,
+    modified=True,
     findings_count=1,
     counts_by_type={"ipv4_address": 1},
     limits_exceeded=True,

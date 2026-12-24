@@ -20,7 +20,7 @@ The standard converges the redaction behavior that sibling pillars each implemen
 
 ### X1. Deterministic stateless primitives and closed finding vocabulary
 
-1. The engine MUST be a pure function of its input, the policy and the optional key. It MUST NOT use a network, files, a clock or randomness.
+1. The engine MUST be a pure function of its input, the policy and the optional key. It MUST NOT use a network, files or randomness. The only clock read is the report timestamp `checked_at`, which a host MAY supply and which never affects the output text.
 2. The set of finding types is closed:
 
 | `finding_type` | Detection rule |
@@ -28,7 +28,7 @@ The standard converges the redaction behavior that sibling pillars each implemen
 | `br_cpf` | 11 digits, bare or formatted `NNN.NNN.NNN-NN`, with two valid check digits. A sequence of one repeated digit MUST be rejected. |
 | `br_cnpj` | 14 digits, bare or formatted `NN.NNN.NNN/NNNN-NN`, with two valid check digits. A sequence of one repeated digit MUST be rejected. |
 | `br_phone` | Optional `+55`, optional two-digit area code (parentheses allowed), then 8 or 9 subscriber digits. It requires either the `+55` prefix or a hyphen inside the subscriber number, so that bare digit runs such as timestamps and identifiers are not reported. |
-| `email` | Local part, `@`, domain with at least one dot and an alphabetic top-level label. |
+| `email` | Local part, `@`, domain with at least one dot and an alphabetic top-level label. The whole address MUST NOT exceed 254 characters. |
 | `credit_card` | 13 to 19 digits, optionally grouped by single spaces or hyphens, with a valid Luhn sum. A sequence of one repeated digit MUST be rejected. |
 | `jwt_token` | Three non-empty base64url segments separated by dots, the first starting with `eyJ`. |
 | `bearer_token` | The credential after the word `Bearer` (case-insensitive) and one space, at least 16 characters from the set `A-Z a-z 0-9 . _ ~ + / = -`. The word `Bearer` is kept. |
@@ -71,7 +71,7 @@ Rules:
 2. A finding records only: `finding_type`, `action_applied`, a location, `match_length`, `replacement_token` and the optional `value_hmac`.
 3. A location is either `string_span` (`start` and `end`, integer code point offsets in the processed string, `end` greater than `start`) or `json_path`. A `json_path` starts with `$`, uses `[n]` for list items and `.key` for mapping keys that match `^[a-z_][a-z0-9_]{0,63}$`. Any other key MUST be written as `["?"]`, because keys may carry personal data.
 4. `value_hmac` MUST be present only when the policy sets `emit_value_hmac` and a key was supplied.
-5. `replacement_token` is the exact placeholder, pseudonym or masked pattern written into the output, or `none` for `detect_only`. A masked pattern contains only `*` and preserved characters allowed by X2.
+5. `replacement_token` is the exact placeholder, pseudonym or masked pattern written into the output, `none` for `detect_only`, or `removed` when `strip_url_creds` deletes the userinfo of a URL. A masked pattern contains only `*` and preserved characters allowed by X2.
 6. Errors raised by the primitive MUST NOT include input text.
 7. A report carries `policy_id`, `policy_hash` (SHA-256 of the canonical policy), `checked_at`, counts per type and the findings. `metadata` MUST have at most 31 keys and MUST NOT use the key `subsystem`.
 
@@ -81,9 +81,9 @@ Rules:
 2. `max_input_chars` is the largest accepted length of a single string, in code points. `max_depth` is the deepest accepted nesting of mappings and lists, with the root at depth 1.
 3. Limits MUST be checked before detection runs on the affected value.
 4. With `on_limit_exceeded` set to `fail_closed`, exceeding a limit MUST raise an error that carries no input text.
-5. With `truncate_and_flag`, a string over the limit is cut to the limit before detection, a subtree beyond `max_depth` is replaced by the string `[TRUNCATED]`, and the report sets `limits_exceeded` to true.
+5. With `truncate_and_flag`, a string over the limit is cut to the limit before detection, a subtree beyond `max_depth` is replaced by the string `[TRUNCATED]`, and the report sets `limits_exceeded` and `modified` to true.
 6. Mapping keys are not scanned and not changed (see X5). The input object MUST NOT be mutated.
-7. Values that are not strings, mappings or lists are returned unchanged.
+7. Tuples are treated as lists. Other values that are not strings or mappings are returned unchanged.
 
 ### X5. Known masking gaps registry
 
