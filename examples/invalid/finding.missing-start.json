@@ -1,0 +1,8 @@
+{
+  "finding_type": "br_cpf",
+  "action_applied": "redact",
+  "location_kind": "string_span",
+  "end": 24,
+  "match_length": 14,
+  "replacement_token": "[REDACTED:BR_CPF]"
+}

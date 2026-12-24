@@ -1,0 +1,25 @@
+{
+  "schema_version": "btv.redact.policy.v1",
+  "policy_id": "url.v1",
+  "default_action": "detect_only",
+  "rules": {
+    "url_userinfo": "strip_url_creds",
+    "url_sensitive_query": "strip_url_creds"
+  },
+  "sensitive_url_params": [
+    "access_token",
+    "api_key",
+    "apikey",
+    "auth",
+    "key",
+    "password",
+    "secret",
+    "signature",
+    "token"
+  ],
+  "max_input_chars": 4096,
+  "max_depth": 4,
+  "on_limit_exceeded": "fail_closed",
+  "normalize_nfc": true,
+  "emit_value_hmac": false
+}

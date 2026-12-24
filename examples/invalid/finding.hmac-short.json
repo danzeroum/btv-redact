@@ -1,0 +1,11 @@
+{
+  "finding_type": "email",
+  "action_applied": "pseudonymize",
+  "location_kind": "json_path",
+  "json_path": "$.items[2][\"?\"]",
+  "start": 0,
+  "end": 17,
+  "match_length": 17,
+  "replacement_token": "[PSEUDO:EMAIL:0123456789ab]",
+  "value_hmac": "abc"
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:btv:schema:redact:finding:v1",
+  "title": "BTV Redact Finding v1",
+  "description": "One finding of BTV-REDACT-STD-001 (rule X3). It has no field for the matched value. The relation end > start is checked by the semantic validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["finding_type", "action_applied", "location_kind", "match_length", "replacement_token"],
+  "properties": {
+    "finding_type": {
+      "enum": [
+        "br_cpf",
+        "br_cnpj",
+        "br_phone",
+        "email",
+        "credit_card",
+        "jwt_token",
+        "bearer_token",
+        "api_key_generic",
+        "private_key_block",
+        "url_userinfo",
+        "url_sensitive_query",
+        "ipv4_address",
+        "br_pix_evp"
+      ]
+    },
+    "action_applied": { "enum": ["redact", "mask", "pseudonymize", "strip_url_creds", "detect_only"] },
+    "location_kind": { "enum": ["string_span", "json_path"] },
+    "start": { "type": "integer", "minimum": 0 },
+    "end": { "type": "integer", "minimum": 1 },
+    "json_path": {
+      "type": "string",
+      "maxLength": 1024,
+      "pattern": "^\\$(\\.[a-z_][a-z0-9_]{0,63}|\\[[0-9]+\\]|\\[\"\\?\"\\])*$"
+    },
+    "match_length": { "type": "integer", "minimum": 1 },
+    "replacement_token": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[^\\r\\n]+$" },
+    "value_hmac": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "location_kind": { "const": "string_span" } }, "required": ["location_kind"] },
+      "then": { "required": ["start", "end"], "not": { "required": ["json_path"] } }
+    },
+    {
+      "if": { "properties": { "location_kind": { "const": "json_path" } }, "required": ["location_kind"] },
+      "then": { "required": ["json_path"] }
+    },
+    {
+      "if": { "properties": { "action_applied": { "const": "detect_only" } }, "required": ["action_applied"] },
+      "then": { "properties": { "replacement_token": { "const": "none" } } }
+    }
+  ]
+}

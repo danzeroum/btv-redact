@@ -1,0 +1,8 @@
+{
+  "finding_type": "email",
+  "action_applied": "mask",
+  "location_kind": "json_path",
+  "json_path": "$.users[0].email",
+  "match_length": 17,
+  "replacement_token": "a***@mail.example"
+}
